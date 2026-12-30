@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-obsidian: #030305;
+    --ink-primary: #f2f4f8;
+    --ink-muted: rgba(242, 244, 248, 0.56);
+    --hairline: rgba(255, 255, 255, 0.14);
+    --hairline-strong: rgba(255, 255, 255, 0.34);
+    --font-serif: "Instrument Serif", Georgia, serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--bg-obsidian);
+    color: var(--ink-primary);
+    font-family: var(--font-mono);
+    overscroll-behavior: none;
+  }
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Minimal dark scrollbar for drawer */
+.qs-scroll::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+
+.qs-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.qs-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+.qs-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.38);
+}
+
+.qs-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+/* Hairline range sliders */
+input[type="range"].qs-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 18px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].qs-slider:focus {
+  outline: none;
+}
+
+input[type="range"].qs-slider::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 1px;
+}
+
+input[type="range"].qs-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #f5f7fb;
+  border: 1px solid rgba(3, 3, 5, 0.8);
+  margin-top: -4px;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+input[type="range"].qs-slider:hover::-webkit-slider-thumb,
+input[type="range"].qs-slider:active::-webkit-slider-thumb {
+  transform: scale(1.25);
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.85);
+}
+
+input[type="range"].qs-slider::-moz-range-track {
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+input[type="range"].qs-slider::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #f5f7fb;
+  border: 1px solid rgba(3, 3, 5, 0.8);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
+  transition: transform 140ms ease;
+}
+
+/* Subtle vignette overlay */
+.qs-vignette {
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 78% 72% at 50% 48%,
+    rgba(3, 3, 5, 0) 35%,
+    rgba(3, 3, 5, 0.42) 76%,
+    rgba(3, 3, 5, 0.86) 100%
+  );
+}
+
+/* Ultra-subtle film grain overlay via inline SVG noise */
+.qs-grain {
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Rack-focus editorial typography transition */
+@keyframes rackFocusIn {
+  0% {
+    opacity: 0;
+    filter: blur(14px);
+    transform: translateY(10px) scale(0.985);
+    letter-spacing: 0.03em;
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0) scale(1);
+    letter-spacing: -0.015em;
+  }
+}
+
+@keyframes rackFocusFadeUp {
+  0% {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+  }
+}
+
+.animate-rack-focus {
+  animation: rackFocusIn 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-rack-focus-sub {
+  animation: rackFocusFadeUp 900ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+@keyframes pulseLine {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scaleY(0.85);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scaleY(1.08);
+  }
+}
+
+.animate-scroll-cue {
+  animation: pulseLine 2.4s ease-in-out infinite;
+}
